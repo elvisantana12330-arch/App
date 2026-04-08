@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>✨ Nuestro Rincón | App para Novios a Distancia</title>
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 36px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 6px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .header {
+      padding: 24px 24px 12px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #880e4f;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .header h1 i {
+      color: #e91e63;
+      font-size: 1.8rem;
+    }
+
+    .subhead {
+      color: #ad1457;
+      margin-top: 4px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    /* Contador principal */
+    .counter-card {
+      background: white;
+      margin: 16px 20px;
+      padding: 20px 16px;
+      border-radius: 28px;
+      box-shadow: 0 8px 18px rgba(233, 30, 99, 0.12);
+      text-align: center;
+      border: 1px solid #ffe0f0;
+    }
+
+    .counter-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ad1457;
+      font-weight: 500;
+    }
+
+    #days-counter {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: #c2185b;
+      line-height: 1.2;
+      margin: 6px 0;
+    }
+
+    .next-date {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      color: #6a1b4a;
+      font-weight: 500;
+    }
+
+    /* Grid de funciones */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 8px 20px 20px;
+    }
+
+    .feature-tile {
+      background: white;
+      padding: 18px 8px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid #ffebf0;
+      transition: transform 0.1s;
+      cursor: pointer;
+    }
+
+    .feature-tile:active {
+      transform: scale(0.97);
+      background: #fff5f8;
+    }
+
+    .feature-tile i {
+      font-size: 2.2rem;
+      color: #e91e63;
+      margin-bottom: 8px;
+    }
+
+    .feature-tile h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4a0024;
+    }
+
+    /* Secciones desplegables (chat, deseos, álbum) */
+    .section-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin: 0 20px 20px;
+      padding: 18px 16px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.9);
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #880e4f;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #ad1457;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 30px;
+    }
+
+    /* Chat */
+    .chat-messages {
+      background: #ffeef4;
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 180px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      background: white;
+      padding: 10px 14px;
+      border-radius: 20px 20px 20px 4px;
+      max-width: 85%;
+      align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      border: 1px solid #ffdae5;
+    }
+
+    .message.mine {
+      background: #e91e63;
+      color: white;
+      align-self: flex-end;
+      border-radius: 20px 20px 4px 20px;
+      border: none;
+    }
+
+    .message small {
+      display: block;
+      font-size: 0.65rem;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #f8bbd0;
+      border-radius: 40px;
+      outline: none;
+      background: white;
+      font-size: 0.95rem;
+    }
+
+    .chat-input-area button {
+      background: #e91e63;
+      border: none;
+      color: white;
+      width: 48px;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px #f48fb1;
+    }
+
+    /* Lista de deseos */
+    .wish-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .wish-input input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid #f8bbd0;
+      border-radius: 40px;
+      background: white;
+    }
+
+    .wish-input button {
+      background: #c2185b;
+      border: none;
+      color: white;
+      padding: 0 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wish-list {
+      list-style: none;
+    }
+
+    .wish-list li {
+      background: white;
+      margin-bottom: 8px;
+      padding: 12px 16px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 6px solid #f06292;
+    }
+
+    .delete-wish {
+      color: #b71c1c;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+
+    /* Álbum */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .album-placeholder {
+      aspect-ratio: 1/1;
+      background: #f8bbd0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .add-photo-btn {
+      margin-top: 14px;
+      background: #fce4ec;
+      border: 2px dashed #e91e63;
+      padding: 10px;
+      border-radius: 40px;
+      text-align: center;
+      color: #ad1457;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 6px 20px 20px;
+      color: #6a1b4a;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    i {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <h1>
+      <i class="fas fa-heart"></i> 
+      Nosotros
+      <i class="fas fa-heart"></i>
+    </h1>
+    <div class="subhead">✨ conectados aunque lejos ✨</div>
+  </div>
+
+  <!-- Contador para el próximo encuentro (configurable en código) -->
+  <div class="counter-card">
+    <div class="counter-label">Faltan para vernos</div>
+    <div id="days-counter">--</div>
+    <div class="next-date">
+      <i class="fas fa-map-pin"></i> 
+      <span id="target-date-label">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Grid principal de accesos -->
+  <div class="features-grid">
+    <div class="feature-tile" data-section="chat">
+      <i class="fas fa-comment-dots"></i>
+      <h3>Chat secreto</h3>
+    </div>
+    <div class="feature-tile" data-section="wishlist">
+      <i class="fas fa-gift"></i>
+      <h3>Lista de deseos</h3>
+    </div>
+    <div class="feature-tile" data-section="album">
+      <i class="fas fa-images"></i>
+      <h3>Álbum juntos</h3>
+    </div>
+    <div class="feature-tile" id="surpriseBtn">
+      <i class="fas fa-star"></i>
+      <h3>Sorpresa</h3>
+    </div>
+  </div>
+
+  <!-- PANEL CHAT -->
+  <div id="panel-chat" class="section-panel">
+    <div class="section-header">
+      <h2><i class="fas fa-lock" style="font-size:0.9rem;"></i> Chat privado</h2>
+      <button class="close-btn" data-close="chat"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="message">💬 ¡Hola! Este es nuestro rincón secreto.</div>
+      <div class="message mine">¡Qué bonito! ❤️</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe un mensaje...">
+      <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- PANEL LISTA DE DESEOS -->
+  <div id="panel-wishlist" class="section-panel">
+    <div class="section-header">
+      <h2><i class="fas fa-list"></i> Deseos juntos</h2>
+      <button class="close-btn" data-close="wishlist"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="wish-input">
+      <input type="text" id="wishInput" placeholder="Ej: Ver el atardecer en videollamada">
+      <button id="addWishBtn">Añadir</button>
+    </div>
+    <ul id="wishList" class="wish-list">
+      <li>Viajar a París <button class="delete-wish"><i class="fas fa-trash-alt"></i></button></li>
+      <li>Maratón de Harry Potter <button class="delete-wish"><i class="fas fa-trash-alt"></i></button></li>
+    </ul>
+  </div>
+
+  <!-- PANEL ÁLBUM -->
+  <div id="panel-album" class="section-panel">
+    <div class="section-header">
+      <h2><i class="fas fa-camera-retro"></i> Nuestros momentos</h2>
+      <button class="close-btn" data-close="album"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="album-grid" id="albumGrid">
+      <div class="album-placeholder"><i class="fas fa-heart"></i></div>
+      <div class="album-placeholder"><i class="fas fa-mug-hot"></i></div>
+      <div class="album-placeholder"><i class="fas fa-cloud-sun"></i></div>
+      <div class="album-placeholder"><i class="fas fa-cat"></i></div>
+      <div class="album-placeholder"><i class="fas fa-film"></i></div>
+      <div class="album-placeholder"><i class="fas fa-music"></i></div>
+    </div>
+    <div class="add-photo-btn" id="addPhotoSimulate">
+      <i class="fas fa-plus-circle"></i> Añadir recuerdo (simulado)
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-circle" style="font-size: 0.4rem;"></i> echo con cariño <i class="fas fa-circle" style="font-size: 0.4rem;"></i>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- CONFIGURACIÓN DE FECHA OBJETIVO ----------
+    // Cambia esta fecha por vuestro próximo encuentro (año, mes-1, día)
+    const targetDate = new Date(2026, 5, 15); // 15 de junio de 2026 (ejemplo)
+    const targetDateLabel = "15 de junio 2026 💕";
+    document.getElementById('target-date-label').textContent = targetDateLabel;
+
+    function updateCounter() {
+      const now = new Date();
+      const diffTime = targetDate - now;
+      let daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      if (daysLeft < 0) daysLeft = 0;
+      document.getElementById('days-counter').textContent = daysLeft;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000 * 60 * 60); // actualiza cada hora
+
+    // ---------- MANEJO DE PANELES ----------
+    const panels = {
+      chat: document.getElementById('panel-chat'),
+      wishlist: document.getElementById('panel-wishlist'),
+      album: document.getElementById('panel-album')
+    };
+
+    // Abrir panel al hacer clic en tile
+    document.querySelectorAll('.feature-tile[data-section]').forEach(tile => {
+      tile.addEventListener('click', (e) => {
+        const section = tile.dataset.section;
+        if (panels[section]) {
+          // Cerrar otros paneles
+          Object.values(panels).forEach(p => p.style.display = 'none');
+          panels[section].style.display = 'block';
+        }
+      });
+    });
+
+    // Cerrar con botón X
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const section = btn.dataset.close;
+        if (panels[section]) panels[section].style.display = 'none';
+      });
+    });
+
+    // Sorpresa: mensaje aleatorio
+    const surpriseMessages = [
+      "💌 Te echo de menos, pero cada día es un día menos para abrazarte.",
+      "🎵 Esta canción me recuerda a ti.",
+      "📸 Mira nuestra primera foto juntos.",
+      "🍕 La próxima cita: pizza y peli.",
+      "🌟 Eres mi persona favorita en cualquier zona horaria."
+    ];
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const randomMsg = surpriseMessages[Math.floor(Math.random() * surpriseMessages.length)];
+      alert(randomMsg);
+    });
+
+    // ---------- CHAT (almacenamiento local simple) ----------
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendChatBtn = document.getElementById('sendChatBtn');
+
+    function loadChatMessages() {
+      const saved = localStorage.getItem('ldChatMessages');
+      if (saved) {
+        chatMessagesDiv.innerHTML = saved;
+      } else {
+        // mensajes por defecto
+        chatMessagesDiv.innerHTML = `
+          <div class="message">💬 ¡Hola! Este es nuestro rincón secreto.</div>
+          <div class="message mine">¡Qué bonito! ❤️</div>
+        `;
+      }
+    }
+
+    function saveChatMessages() {
+      localStorage.setItem('ldChatMessages', chatMessagesDiv.innerHTML);
+    }
+
+    function addMessage(text, isMine = true) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message');
+      if (isMine) msgDiv.classList.add('mine');
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      msgDiv.innerHTML = `${text} <small>${timeStr}</small>`;
+      chatMessagesDiv.appendChild(msgDiv);
+      chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+      saveChatMessages();
+    }
+
+    sendChatBtn.addEventListener('click', () => {
+      const text = chatInput.value.trim();
+      if (text) {
+        addMessage(text, true);
+        chatInput.value = '';
+        // Simular respuesta automática después de 1s
+        setTimeout(() => {
+          const replies = ["❤️", "Te quiero", "Yo también pienso en ti", "😊", "💕"];
+          const autoReply = replies[Math.floor(Math.random() * replies.length)];
+          addMessage(autoReply, false);
+        }, 1000);
+      }
+    });
+
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        sendChatBtn.click();
+      }
+    });
+
+    // ---------- LISTA DE DESEOS ----------
+    const wishInput = document.getElementById('wishInput');
+    const addWishBtn = document.getElementById('addWishBtn');
+    const wishList = document.getElementById('wishList');
+
+    function loadWishList() {
+      const saved = localStorage.getItem('ldWishList');
+      if (saved) {
+        wishList.innerHTML = saved;
+      } else {
+        wishList.innerHTML = `
+          <li>Viajar a París <button class="delete-wish"><i class="fas fa-trash-alt"></i></button></li>
+          <li>Maratón de Harry Potter <button class="delete-wish"><i class="fas fa-trash-alt"></i></button></li>
+        `;
+      }
+      attachDeleteWishEvents();
+    }
+
+    function saveWishList() {
+      localStorage.setItem('ldWishList', wishList.innerHTML);
+    }
+
+    function attachDeleteWishEvents() {
+      document.querySelectorAll('.delete-wish').forEach(btn => {
+        btn.removeEventListener('click', handleDeleteWish);
+        btn.addEventListener('click', handleDeleteWish);
+      });
+    }
+
+    function handleDeleteWish(e) {
+      const li = e.target.closest('li');
+      if (li) {
+        li.remove();
+        saveWishList();
+      }
+    }
+
+    addWishBtn.addEventListener('click', () => {
+      const text = wishInput.value.trim();
+      if (text) {
+        const li = document.createElement('li');
+        li.innerHTML = `${text} <button class="delete-wish"><i class="fas fa-trash-alt"></i></button>`;
+        wishList.appendChild(li);
+        wishInput.value = '';
+        saveWishList();
+        attachDeleteWishEvents();
+      }
+    });
+
+    // ---------- ÁLBUM (simulación, guarda preferencias) ----------
+    const albumGrid = document.getElementById('albumGrid');
+    const addPhotoSimulate = document.getElementById('addPhotoSimulate');
+    
+    function loadAlbum() {
+      const saved = localStorage.getItem('ldAlbumIcons');
+      if (saved) {
+        albumGrid.innerHTML = saved;
+      }
+    }
+
+    function saveAlbum() {
+      localStorage.setItem('ldAlbumIcons', albumGrid.innerHTML);
+    }
+
+    addPhotoSimulate.addEventListener('click', () => {
+      const icons = ['fa-camera', 'fa-heart', 'fa-star', 'fa-music', 'fa-film', 'fa-cat', 'fa-dog', 'fa-tree', 'fa-umbrella-beach', 'fa-pizza-slice'];
+      const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+      const newPlaceholder = document.createElement('div');
+      newPlaceholder.className = 'album-placeholder';
+      newPlaceholder.innerHTML = `<i class="fas ${randomIcon}"></i>`;
+      albumGrid.appendChild(newPlaceholder);
+      saveAlbum();
+    });
+
+    // Inicializar datos
+    loadChatMessages();
+    loadWishList();
+    loadAlbum();
+
+    // Cerrar panel si se hace clic fuera? No necesario, mejor mantener sencillo.
+    // Ajustar para que al abrir uno no se quede el otro abierto ya está hecho.
+
+    // Limpiar listeners de eliminar deseos al cargar.
+    window.attachDeleteWishEvents = attachDeleteWishEvents;
+  })();
+</script>
+</body>
+</html>
